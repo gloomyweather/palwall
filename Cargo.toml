@@ -1,0 +1,21 @@
+[package]
+name = "palwall"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Recolor photos and wallpapers using a theme palette"
+repository = "https://github.com/gloomyweather/palwall"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+image = { version = "0.25.10", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+palette = "0.7"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+toml = "0.8"
+
+[dev-dependencies]
+png = "0.18"
+tiff = "0.11"
