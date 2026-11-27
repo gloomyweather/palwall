@@ -1,53 +1,53 @@
-# Palwall
+# palwall
 
-Palwall перекрашивает фото и обои под Catppuccin, Dracula, Gruvbox, Nord или свою палитру. Мягкая перекраска сохраняет светотень и градиенты. Можно обработать один файл, список файлов или целую папку.
+palwall recolors photos and wallpapers using catppuccin, dracula, gruvbox, nord, or your own palette. it preserves light, shadow, and smooth gradients. you can process a single file, several files, or a whole folder.
 
-## Установка
+## installation
 
-Установите [Rust и Cargo](https://rustup.rs/) (Rust 1.88 или новее), затем выполните:
+install [rust and cargo](https://rustup.rs/) (rust 1.88 or newer), then run
 
 ```sh
 cargo install --locked --git https://github.com/gloomyweather/palwall.git
 palwall --version
 ```
 
-Если оболочка не находит `palwall`, добавьте каталог бинарников Cargo в `PATH`. По умолчанию это `~/.cargo/bin` на Linux и macOS, `%USERPROFILE%\.cargo\bin` на Windows.
+if your shell can't find `palwall`, add cargo's bin directory to `PATH`. the default is `~/.cargo/bin` on linux and macos, and `%USERPROFILE%\.cargo\bin` on windows.
 
-## Быстрый старт
+## quick start
 
 ```sh
-# Посмотреть имена встроенных тем
+# list built-in themes
 palwall list-themes
 
-# Создать photo-catppuccin-mocha.png рядом с оригиналом
+# create photo-catppuccin-mocha.png next to the original
 palwall convert --theme catppuccin-mocha photo.jpg
 
-# Перекрасить все подходящие файлы в папке Pictures
+# recolor supported images in your pictures folder
 palwall convert --theme dracula --output-dir ./wallpapers ~/Pictures
 
-# Передать несколько изображений
+# recolor several images at once
 palwall convert --theme gruvbox-dark photo.jpg ./images/*.png
 ```
 
-Palwall читает статические PNG, JPEG, WebP, GIF, BMP и TIFF. В папке обрабатываются файлы верхнего уровня. Для многокадровых GIF, анимированных WebP и APNG команда сообщает об ошибке. Из многостраничного TIFF берётся первая страница.
+palwall reads static png, jpeg, webp, gif, bmp, and tiff images. it processes files directly inside each input folder. animated gif, webp, and png files return an error. for a multipage tiff, palwall uses the first page.
 
-Результат сохраняется в PNG с исходными размерами, прозрачностью и учётом ориентации EXIF. Цвета интерпретируются как sRGB. При конфликте имён Palwall пропускает затронутые файлы, продолжает пакет и завершает команду с ненулевым кодом. Существующие файлы защищены от перезаписи.
+outputs are png files at the original resolution, with transparency preserved and exif orientation applied when available. palwall treats colors as srgb. if multiple inputs would produce the same output path, palwall skips those inputs, continues with the rest of the batch, and exits with a nonzero status. existing files are protected from overwrites.
 
-## Своя палитра
+## custom palettes
 
-Создайте файл `my-theme.toml`:
+create a file named `my-theme.toml` with the following contents.
 
 ```toml
 colors = ["#282a36", "#bd93f9", "#f8f8f2"]
 ```
 
-Передайте файл или укажите цвета прямо в команде:
+pass the file with `--palette` or enter the colors directly with repeated `--color` flags.
 
 ```sh
 palwall convert --palette my-theme.toml photo.jpg
 palwall convert --color '#282a36' --color '#bd93f9' --color '#f8f8f2' another.jpg
 ```
 
-Палитре нужны хотя бы два разных HEX-цвета из шести цифр. Символ `#` необязателен. Результат получает суффикс `-custom.png`.
+a palette needs at least two distinct six-digit hex colors. the leading `#` is optional. output filenames end in `-custom.png`.
 
-Источники встроенных палитр — [Catppuccin](https://github.com/catppuccin/palette/blob/main/palette.json), [Dracula](https://spec.draculatheme.com/#sec-Standard), [Gruvbox](https://github.com/morhetz/gruvbox/blob/master/colors/gruvbox.vim) и [Nord](https://www.nordtheme.com/docs/colors-and-palettes/).
+built-in palette sources are [catppuccin](https://github.com/catppuccin/palette/blob/main/palette.json), [dracula](https://spec.draculatheme.com/#sec-Standard), [gruvbox](https://github.com/morhetz/gruvbox/blob/master/colors/gruvbox.vim), and [nord](https://www.nordtheme.com/docs/colors-and-palettes/).
