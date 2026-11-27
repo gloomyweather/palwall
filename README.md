@@ -1,6 +1,6 @@
 # palwall
 
-palwall recolors photos and wallpapers using catppuccin, dracula, gruvbox, nord, or your own palette. it preserves light, shadow, and smooth gradients. you can process a single file, several files, or a whole folder.
+palwall recolors photos and wallpapers using 21 built-in themes or your own palette. it preserves light, shadow, and smooth gradients. you can process a single file, several files, or a whole folder.
 
 ## installation
 
@@ -50,4 +50,19 @@ palwall convert --color '#282a36' --color '#bd93f9' --color '#f8f8f2' another.jp
 
 a palette needs at least two distinct six-digit hex colors. the leading `#` is optional. output filenames end in `-custom.png`.
 
-built-in palette sources are [catppuccin](https://github.com/catppuccin/palette/blob/main/palette.json), [dracula](https://spec.draculatheme.com/#sec-Standard), [gruvbox](https://github.com/morhetz/gruvbox/blob/master/colors/gruvbox.vim), and [nord](https://www.nordtheme.com/docs/colors-and-palettes/).
+## built-in themes
+
+| family | theme names |
+| --- | --- |
+| [catppuccin](https://github.com/catppuccin/palette/blob/main/palette.json) | `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha` |
+| [dracula](https://spec.draculatheme.com/#sec-Standard) | `dracula` |
+| [gruvbox](https://github.com/morhetz/gruvbox/blob/master/colors/gruvbox.vim) | `gruvbox-dark`, `gruvbox-light` |
+| [kanagawa](https://github.com/rebelot/kanagawa.nvim/blob/master/extras/windows-terminal/kanagawa.json) | `kanagawa-dragon`, `kanagawa-lotus`, `kanagawa-wave` |
+| [monokai](https://github.com/microsoft/vscode/blob/main/extensions/theme-monokai/themes/monokai-color-theme.json) | `monokai` |
+| [nord](https://www.nordtheme.com/docs/colors-and-palettes/) | `nord` |
+| [one dark](https://github.com/joshdick/onedark.vim/blob/main/colors/onedark.vim) | `one-dark` |
+| [rosé pine](https://github.com/rose-pine/neovim/blob/main/lua/rose-pine/palette.lua) | `rose-pine`, `rose-pine-dawn`, `rose-pine-moon` |
+| [solarized](https://github.com/altercation/solarized) | `solarized` |
+| [tokyo night](https://github.com/folke/tokyonight.nvim/tree/main/extras/alacritty) | `tokyo-night-day`, `tokyo-night-moon`, `tokyo-night-night`, `tokyo-night-storm` |
+
+solarized's light and dark modes share the same 16 colors, so palwall offers a single `solarized` palette.

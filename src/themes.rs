@@ -13,7 +13,20 @@ pub enum Theme {
     Dracula,
     GruvboxDark,
     GruvboxLight,
+    KanagawaDragon,
+    KanagawaLotus,
+    KanagawaWave,
+    Monokai,
     Nord,
+    OneDark,
+    RosePine,
+    RosePineDawn,
+    RosePineMoon,
+    Solarized,
+    TokyoNightDay,
+    TokyoNightMoon,
+    TokyoNightNight,
+    TokyoNightStorm,
 }
 
 impl Theme {
@@ -64,10 +77,71 @@ impl Theme {
                 fbf1c7 ebdbb2 d5c4a1 bdae93 a89984 928374 7c6f64 665c54 504945 3c3836 282828
                 9d0006 79740e b57614 076678 8f3f71 427b58 af3a03"
             }
+            Self::KanagawaDragon => {
+                "
+                181616 0d0c0c a6a69c 8ba4b0 7fb4ca 8a9a7b 87a987 a292a3 8992a7 e46876 c4746e
+                c5c9c5 c8c093 e6c384 c4b28a 7aa89f 8ea4a2 223249"
+            }
+            Self::KanagawaLotus => {
+                "
+                f2ecbc 1f1f28 4d699b 8a8980 6693bf 5e857a 6e915f 624c83 d7474b 43436c 836f4a
+                c9cbd1 597b75 545464 6f894e b35b79 c84053 b5cbd2 77713f"
+            }
+            Self::KanagawaWave => {
+                "
+                1f1f28 090618 7e9cd8 727169 7fb4ca 7aa89f 98bb6c 938aa9 e82424 dcd7ba e6c384
+                c8c093 6a9589 76946a 957fb8 c34043 2d4f67 c0a36e"
+            }
+            Self::Monokai => {
+                "1e1f1c 272822 414339 75715e f8f8f2 88846f e6db74 f92672 ae81ff 66d9ef a6e22e fd971f"
+            }
             Self::Nord => {
                 "
                 2e3440 3b4252 434c5e 4c566a d8dee9 e5e9f0 eceff4 8fbcbb 88c0d0 81a1c1 5e81ac
                 bf616a d08770 ebcb8b a3be8c b48ead"
+            }
+            Self::OneDark => {
+                "282c34 abb2bf e06c75 be5046 98c379 e5c07b d19a66 61afef c678dd 56b6c2 4b5263 5c6370"
+            }
+            Self::RosePine => {
+                "
+                16141f 191724 1f1d2e 26233a 6e6a86 908caa e0def4 eb6f92 f6c177 ebbcba 31748f
+                9ccfd8 c4a7e7 95b1ac 21202e 403d52 524f67"
+            }
+            Self::RosePineDawn => {
+                "
+                f8f0e7 faf4ed fffaf3 f2e9e1 9893a5 797593 464261 b4637a ea9d34 d7827e 286983
+                56949f 907aa9 6d8f89 f4ede8 dfdad9 cecacd"
+            }
+            Self::RosePineMoon => {
+                "
+                1f1d30 232136 2a273f 393552 6e6a86 908caa e0def4 eb6f92 f6c177 ea9a97 3e8fb0
+                9ccfd8 c4a7e7 95b1ac 2a283e 44415a 56526e"
+            }
+            Self::Solarized => {
+                "
+                002b36 073642 586e75 657b83 839496 93a1a1 eee8d5 fdf6e3 b58900 cb4b16 dc322f
+                d33682 6c71c4 268bd2 2aa198 859900"
+            }
+            Self::TokyoNightDay => {
+                "
+                e1e2e7 3760bf b4b5b9 f52a65 587539 8c6c3e 2e7de9 9854f1 007197 6172b0 a1a6c5
+                ff4774 5c8524 a27629 358aff a463ff 007ea8"
+            }
+            Self::TokyoNightMoon => {
+                "
+                222436 c8d3f5 1b1d2b ff757f c3e88d ffc777 82aaff c099ff 86e1fc 828bb8 444a73
+                ff8d94 c7fb6d ffd8ab 9ab8ff caabff b2ebff"
+            }
+            Self::TokyoNightNight => {
+                "
+                1a1b26 c0caf5 15161e f7768e 9ece6a e0af68 7aa2f7 bb9af7 7dcfff a9b1d6 414868
+                ff899d 9fe044 faba4a 8db0ff c7a9ff a4daff"
+            }
+            Self::TokyoNightStorm => {
+                "
+                24283b c0caf5 1d202f f7768e 9ece6a e0af68 7aa2f7 bb9af7 7dcfff a9b1d6 414868
+                ff899d 9fe044 faba4a 8db0ff c7a9ff a4daff"
             }
         };
         parse_colors(hex.split_ascii_whitespace())
@@ -124,7 +198,12 @@ mod tests {
             .iter()
             .map(|theme| theme.colors().len())
             .collect();
-        assert_eq!(counts, [26, 26, 26, 26, 11, 18, 18, 16]);
+        assert_eq!(
+            counts,
+            [
+                26, 26, 26, 26, 11, 18, 18, 18, 19, 18, 12, 16, 12, 17, 17, 17, 16, 17, 17, 17, 17
+            ]
+        );
     }
 
     #[test]

@@ -52,7 +52,20 @@ fn lists_and_uses_every_builtin_theme() {
             "dracula",
             "gruvbox-dark",
             "gruvbox-light",
+            "kanagawa-dragon",
+            "kanagawa-lotus",
+            "kanagawa-wave",
+            "monokai",
             "nord",
+            "one-dark",
+            "rose-pine",
+            "rose-pine-dawn",
+            "rose-pine-moon",
+            "solarized",
+            "tokyo-night-day",
+            "tokyo-night-moon",
+            "tokyo-night-night",
+            "tokyo-night-storm",
         ]
     );
 
