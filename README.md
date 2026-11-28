@@ -4,15 +4,7 @@ palwall recolors photos and wallpapers using 21 built-in themes or your own pale
 
 ## demo
 
-| generated original | `catppuccin-mocha` | `gruvbox-dark` |
-| --- | --- | --- |
-| ![alpine lake at sunrise](docs/demo/alpine-lake.jpg) | ![alpine lake in catppuccin mocha](docs/demo/alpine-lake-catppuccin-mocha.png) | ![alpine lake in gruvbox dark](docs/demo/alpine-lake-gruvbox-dark.png) |
-| ![lighthouse at blue hour](docs/demo/lighthouse.jpg) | ![lighthouse in catppuccin mocha](docs/demo/lighthouse-catppuccin-mocha.png) | ![lighthouse in gruvbox dark](docs/demo/lighthouse-gruvbox-dark.png) |
-
-```sh
-palwall convert --theme catppuccin-mocha --output-dir ./demo-output docs/demo/*.jpg
-palwall convert --theme gruvbox-dark --output-dir ./demo-output docs/demo/*.jpg
-```
+[![alpine lake and rainy tokyo alley in three versions, from left to right: original, catppuccin mocha, and gruvbox dark](docs/demo/palwall.webp)](https://gloomyweather.github.io/#palwall)
 
 ## installation
 
