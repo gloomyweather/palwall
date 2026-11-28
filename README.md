@@ -2,6 +2,10 @@
 
 palwall recolors photos and wallpapers using 21 built-in themes or your own palette. it preserves light, shadow, and smooth gradients. you can process a single file, several files, or a whole folder.
 
+## demo
+
+[![alpine lake and rainy tokyo alley in three versions, from left to right: original, catppuccin mocha, and gruvbox dark](docs/demo/palwall.webp)](https://gloomyweather.github.io/#palwall)
+
 ## installation
 
 install [rust and cargo](https://rustup.rs/) (rust 1.88 or newer), then run
