@@ -2,6 +2,18 @@
 
 palwall recolors photos and wallpapers using 21 built-in themes or your own palette. it preserves light, shadow, and smooth gradients. you can process a single file, several files, or a whole folder.
 
+## demo
+
+| generated original | `catppuccin-mocha` | `gruvbox-dark` |
+| --- | --- | --- |
+| ![alpine lake at sunrise](docs/demo/alpine-lake.jpg) | ![alpine lake in catppuccin mocha](docs/demo/alpine-lake-catppuccin-mocha.png) | ![alpine lake in gruvbox dark](docs/demo/alpine-lake-gruvbox-dark.png) |
+| ![lighthouse at blue hour](docs/demo/lighthouse.jpg) | ![lighthouse in catppuccin mocha](docs/demo/lighthouse-catppuccin-mocha.png) | ![lighthouse in gruvbox dark](docs/demo/lighthouse-gruvbox-dark.png) |
+
+```sh
+palwall convert --theme catppuccin-mocha --output-dir ./demo-output docs/demo/*.jpg
+palwall convert --theme gruvbox-dark --output-dir ./demo-output docs/demo/*.jpg
+```
+
 ## installation
 
 install [rust and cargo](https://rustup.rs/) (rust 1.88 or newer), then run
